@@ -49,13 +49,6 @@ if [ -d "$HOME/.cargo" ]; then
     addpath PATH $HOME/.cargo/bin
 fi
 
-# android sdk
-if [ -d "$HOME/pkg/android" ]; then
-    addpath ANDROID_HOME $HOME/pkg/android
-    addpath PATH $HOME/pkg/android/cmdline-tools/latest/bin
-    addpath PATH $HOME/pkg/android/platform-tools
-fi
-
 export EDITOR="vi"
 
 export DISABLE_AUTO_UPDATE="true"
@@ -73,6 +66,16 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+# Android
+if [ -d "$HOME/Android/Sdk" ]; then
+    export ANDROID_HOME="$HOME/Android/Sdk"
+    export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+    export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
+    addpath PATH $ANDROID_HOME/cmdline-tools/latest/bin
+    addpath PATH $ANDROID_HOME/platform-tools
+    addpath PATH $JAVA_HOME/bin
+fi
 
 if [ -f "$HOME/.cargo/env" ]; then
     . "$HOME/.cargo/env"
